@@ -87,7 +87,7 @@ public class HermitCrabEntity extends Animal implements Bucketable {
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverLevel, AgeableMob ageableMob) {
-        return CHCEntityRegistry.HERMIT_CRAB.create(serverLevel, EntitySpawnReason.BREEDING);
+        return CHCEntityRegistry.HERMIT_CRAB.get().create(serverLevel, EntitySpawnReason.BREEDING);
     }
 
     public static boolean canSpawn(EntityType<HermitCrabEntity> entityType, ServerLevelAccessor levelAccessor,
@@ -107,7 +107,7 @@ public class HermitCrabEntity extends Animal implements Bucketable {
 
     @Override
     public ItemStack getBucketItemStack() {
-        return new ItemStack(CHCItemsRegistry.BUCKET_OF_HERMIT_CRAB);
+        return new ItemStack(CHCItemsRegistry.BUCKET_OF_HERMIT_CRAB.get());
     }
 
     @Override
@@ -140,13 +140,13 @@ public class HermitCrabEntity extends Animal implements Bucketable {
     @Nullable
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return CHCSoundRegistry.HERMIT_CRAB_HURT;
+        return CHCSoundRegistry.HERMIT_CRAB_HURT.get();
     }
 
     @Nullable
     @Override
     protected SoundEvent getDeathSound() {
-        return CHCSoundRegistry.HERMIT_CRAB_HURT;
+        return CHCSoundRegistry.HERMIT_CRAB_HURT.get();
     }
 
     @Override

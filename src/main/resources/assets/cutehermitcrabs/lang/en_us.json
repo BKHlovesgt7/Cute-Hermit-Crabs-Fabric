@@ -18,8 +18,5 @@
   "tag.item.cutehermitcrabs.hermit_crab_shell_pieces": "Hermit Crab Shell Pieces",
 
   "cutehermitcrabs.midnightconfig.title": "Cute Hermit Crabs",
-  "cutehermitcrabs.midnightconfig.resistanceLevel": "Hermit Shell Resistance Level",
-  "cutehermitcrabs.midnightconfig.spawnWeight": "Hermit Crab Spawn Weight",
-  "cutehermitcrabs.midnightconfig.minGroupSize": "Hermit Crab Min Group Size",
-  "cutehermitcrabs.midnightconfig.maxGroupSize": "Hermit Crab Max Group Size"
+  "cutehermitcrabs.midnightconfig.resistanceLevel": "Hermit Shell Resistance Level"
 }

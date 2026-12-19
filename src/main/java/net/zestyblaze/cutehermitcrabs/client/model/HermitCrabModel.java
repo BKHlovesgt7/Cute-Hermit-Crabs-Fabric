@@ -1,7 +1,5 @@
 package net.zestyblaze.cutehermitcrabs.client.model;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -11,7 +9,6 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.util.Mth;
 import net.zestyblaze.cutehermitcrabs.CuteHermitCrabs;
 
-@Environment(EnvType.CLIENT)
 public class HermitCrabModel extends EntityModel<LivingEntityRenderState> {
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(CuteHermitCrabs.id("hermit_crab"), "main");
 

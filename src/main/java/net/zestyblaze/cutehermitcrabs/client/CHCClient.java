@@ -1,20 +1,27 @@
 package net.zestyblaze.cutehermitcrabs.client;
 
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
-import net.minecraft.client.core.registries.BuiltInClientRegistries;
-import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
+import net.zestyblaze.cutehermitcrabs.CuteHermitCrabs;
 import net.zestyblaze.cutehermitcrabs.client.model.HermitCrabModel;
 import net.zestyblaze.cutehermitcrabs.client.renderer.HermitCrabRenderer;
 import net.zestyblaze.cutehermitcrabs.registry.CHCEntityRegistry;
 
-@Environment(EnvType.CLIENT)
-public class CHCClient implements ClientModInitializer {
-    @Override
-    public void onInitializeClient() {
-        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CHCEntityRegistry.HERMIT_CRAB, HermitCrabRenderer::new);
-        ModelLayerRegistry.registerModelLayer(HermitCrabModel.LAYER_LOCATION, HermitCrabModel::createBodyLayer);
+@Mod(value = CuteHermitCrabs.MOD_ID, dist = Dist.CLIENT)
+public class CHCClient {
+    private static final DependentDeferredRegister.EntityRenderers ENTITY_RENDERERS =
+            DependentDeferredRegister.createEntityRenderers(CuteHermitCrabs.MOD_ID);
+
+    public CHCClient(IEventBus modEventBus) {
+        ENTITY_RENDERERS.register(modEventBus);
+        ENTITY_RENDERERS.registerRenderer(CHCEntityRegistry.HERMIT_CRAB, HermitCrabRenderer::new);
+        modEventBus.addListener(CHCClient::registerLayerDefinitions);
+    }
+
+    private static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(HermitCrabModel.LAYER_LOCATION, HermitCrabModel::createBodyLayer);
     }
 }
