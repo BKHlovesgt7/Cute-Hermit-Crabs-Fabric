@@ -3,28 +3,26 @@ package net.zestyblaze.cutehermitcrabs.item;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.zestyblaze.cutehermitcrabs.config.CHCConfig;
-import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
+import java.util.function.Consumer;
 
-public class HermitCrabShellItem extends ArmorItem {
-    public HermitCrabShellItem(ArmorMaterial material, EquipmentSlot slot, Properties properties) {
-        super(material, slot, properties);
+public class HermitCrabShellItem extends Item {
+    public HermitCrabShellItem(Properties properties) {
+        super(properties);
     }
 
     @Override
-    public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> tooltipComponents, TooltipFlag isAdvanced) {
-        tooltipComponents.add(Component.translatable("item.modifiers.sneaking").withStyle(ChatFormatting.GRAY));
-        tooltipComponents.add(Component.translatable("attribute.modifier.plus").withStyle(ChatFormatting.BLUE)
-                .append(Component.translatable(MobEffects.DAMAGE_RESISTANCE.getDisplayName().getString()).withStyle(ChatFormatting.BLUE)).append(" ")
-                .append(Component.translatable("potion.potency." + (CHCConfig.resistanceLevel - 1))).withStyle(ChatFormatting.BLUE));
-        super.appendHoverText(itemStack, level, tooltipComponents, isAdvanced);
+    public void appendHoverText(ItemStack itemStack, TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipComponents, TooltipFlag isAdvanced) {
+        tooltipComponents.accept(Component.translatable("item.modifiers.sneaking").withStyle(ChatFormatting.GRAY));
+        tooltipComponents.accept(Component.translatable("attribute.modifier.plus").withStyle(ChatFormatting.BLUE)
+                .append(MobEffects.RESISTANCE.value().getDisplayName().copy().withStyle(ChatFormatting.BLUE))
+                .append(" ")
+                .append(Component.translatable("potion.potency." + (CHCConfig.resistanceLevel - 1)).withStyle(ChatFormatting.BLUE)));
+        super.appendHoverText(itemStack, context, tooltipDisplay, tooltipComponents, isAdvanced);
     }
 }

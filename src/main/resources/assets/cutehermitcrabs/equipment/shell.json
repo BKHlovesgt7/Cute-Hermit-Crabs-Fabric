@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "cutehermitcrabs:shell"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "cutehermitcrabs:shell"
+      }
+    ]
+  }
+}

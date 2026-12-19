@@ -23,11 +23,11 @@ public abstract class CHCPlayerMixin extends LivingEntity {
 
     @Inject(method = "tick", at = @At("HEAD"))
     private void helmetTick(CallbackInfo ci) {
-        if(level instanceof ServerLevel) {
-            Player player = (Player)(Object)this;
-            if(player.getItemBySlot(EquipmentSlot.HEAD).getItem() == CHCItemsRegistry.HERMIT_CRAB_SHELL) {
-                if(player.isShiftKeyDown()) {
-                    player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 10, CHCConfig.resistanceLevel - 1, false, false, true));
+        if (this.level() instanceof ServerLevel) {
+            Player player = (Player) (Object) this;
+            if (player.getItemBySlot(EquipmentSlot.HEAD).getItem() == CHCItemsRegistry.HERMIT_CRAB_SHELL) {
+                if (player.isShiftKeyDown()) {
+                    player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 10, CHCConfig.resistanceLevel - 1, false, false, true));
                 }
             }
         }

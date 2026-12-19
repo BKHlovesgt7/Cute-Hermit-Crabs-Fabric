@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": "cutehermitcrabs:raw_hermit_crab",
+  "result": {
+    "id": "cutehermitcrabs:cooked_hermit_crab"
+  },
+  "experience": 0.4,
+  "cookingtime": 105
+}
